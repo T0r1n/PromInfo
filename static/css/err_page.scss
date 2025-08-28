@@ -1,0 +1,339 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
+@mixin mQ($rem) {
+  @media screen and (min-width: $rem) {
+    @content;
+  }
+}
+
+$clr-blue: #5a81ff;
+$clr-green: #2eea9d;
+$clr-red: #fe6c9b;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #d2d4e1;
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  position: relative;
+  overflow-x: hidden;
+  display: grid;
+  place-items: center;
+}
+
+a {
+  text-decoration: none;
+  display: inline-block;
+}
+
+section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 50em;
+  margin-inline: auto;
+  gap: 3.25rem;
+  position: relative;
+  z-index: 10;
+  align-items: center;
+  padding: 5em 0;
+
+  .card {
+    position: relative;
+    z-index: 555;
+    max-width: 38rem;
+    min-height: 20rem;
+    width: 90%;
+    display: grid;
+    place-content: center;
+    place-items: center;
+    text-align: center;
+    position: relative;
+    box-shadow: 0.063em 0.75em 1.563em rgb(0 0 0 / 78%);
+    border-radius: 1rem;
+
+    @include mQ(33.75rem) {
+      min-height: 15rem;
+    }
+
+    &-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0.8em 0.8em 0em 1.5em;
+
+      .close {
+        color: #d9d9d9;
+        width: 1.5rem;
+        cursor: pointer;
+      }
+    }
+
+    &-body {
+      width: 100%;
+      padding: 0.7em 2em 0.5em 2em;
+      text-align: left;
+
+      @include mQ(33.75rem) {
+        display: flex;
+        text-align: unset;
+      }
+
+      .icon {
+        width: 3rem;
+        @include mQ(33.75rem) {
+          width: 4rem;
+        }
+      }
+
+      > div {
+        @include mQ(33.75rem) {
+          margin-left: 2em;
+        }
+      }
+
+      h3 {
+        text-align: left;
+        color: #fff;
+        font-size: 1.2rem;
+        letter-spacing: 0.035em;
+        margin-top: 0.625em;
+        margin-bottom: 0.5em;
+        font-weight: 600;
+      }
+
+      p {
+        text-align: left;
+        color: #cccccc;
+        font-size: 1rem;
+        letter-spacing: 0.031rem;
+      }
+    }
+    .progress {
+      width: 100%;
+      margin-top: 0.938rem;
+
+      @include mQ(33.75rem) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      > div {
+        width: 100%;
+      }
+
+      .progress-bar {
+        position: relative;
+        width: 100%;
+        background: #363636;
+        height: 0.35rem;
+        display: block;
+        border-radius: 3.125rem;
+
+        &:after {
+          position: absolute;
+          content: "";
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          height: 100%;
+          display: block;
+          border-radius: 3.125rem;
+        }
+      }
+      span:first-of-type {
+        color: #cccccc;
+        text-align: right;
+        font-weight: 600;
+        width: 100%;
+        display: block;
+        margin-bottom: 0.313rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    .btn-first,
+    .btn-second {
+      background: #222127;
+      color: #fff;
+      border-radius: 0.25em;
+      padding: 0.5rem 1.5rem;
+      display: inline-block;
+      font-size: 0.9rem;
+
+      @include mQ(33.75rem) {
+        padding: 0.625rem 2.2rem;
+      }
+    }
+
+    .btn-second {
+      margin-left: 2em;
+    }
+  }
+
+  .blue {
+    background: radial-gradient(
+      ellipse at right top,
+      #00458f8f 0%,
+      #151419 45%,
+      #151419 100%
+    );
+    opacity: 0.95;
+    transition: opacity 0.25s ease-in;
+
+    &:hover {
+      opacity: 1;
+    }
+
+    .icon {
+      color: $clr-blue;
+    }
+
+    &:before {
+      background: linear-gradient(
+          45deg,
+          #232228,
+          #232228,
+          #232228,
+          #232228,
+          #1890ff
+        )
+        border-box;
+    }
+
+    .progress-bar:after {
+      width: 68%;
+      background: $clr-blue;
+      background: linear-gradient(90deg, #1d1da3 0%, #4242cf 60%, #5a81ff 100%);
+    }
+    .btn-first {
+      margin-top: 1.5em;
+      margin-bottom: 1em;
+
+      @include mQ(33.75rem) {
+        margin-left: 2.5em;
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+
+      &:hover {
+        background: $clr-blue;
+      }
+    }
+  }
+  .green {
+    background: radial-gradient(
+      ellipse at right top,
+      #107667ed 0%,
+      #151419 47%,
+      #151419 100%
+    );
+    opacity: 0.95;
+    transition: opacity 0.25s ease-in;
+
+    &:hover {
+      opacity: 1;
+    }
+
+    .icon {
+      color: $clr-green;
+    }
+
+    .card-body {
+      align-items: flex-end;
+    }
+
+    &:before {
+      background: linear-gradient(
+          45deg,
+          #232228,
+          #232228,
+          #232228,
+          #232228,
+          #01c3a8
+        )
+        border-box;
+    }
+
+    .progress-bar:after {
+      width: 90%;
+      background: $clr-green;
+    }
+
+    .btn-first {
+      margin-left: 0;
+      &:hover {
+        background: #ccff00;
+        color: #111;
+      }
+    }
+
+    .btn-second {
+      &:hover {
+        background: $clr-green;
+      }
+    }
+  }
+  .red {
+    background: radial-gradient(
+      ellipse at right top,
+      #a63d2a82 0%,
+      #151419 47%,
+      #151419 100%
+    );
+    opacity: 0.95;
+    transition: opacity 0.25s ease-in;
+
+    &:hover {
+      opacity: 1;
+    }
+
+    .icon {
+      color: $clr-red;
+    }
+
+    .card-body {
+      align-items: flex-end;
+    }
+
+    &:before {
+      background: linear-gradient(
+          45deg,
+          #232228,
+          #232228,
+          #232228,
+          #232228,
+          #a63d2a
+        )
+        border-box;
+    }
+
+    .btn-first {
+      margin-left: 0;
+      &:hover {
+        background: #ff6d57;
+        color: #111;
+      }
+    }
+
+    .btn-second {
+      &:hover {
+        background: $clr-red;
+      }
+    }
+  }
+}
